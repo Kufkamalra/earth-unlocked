@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EARTH UNLOCKED: What Makes Our Planet Unique?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-dot"></span>
+        <span>EARTH UNLOCKED</span>
+      </a>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#sec-01">01 Solar System</a>
+        <a href="#sec-02">02 Inside Earth</a>
+        <a href="#sec-03">03 Tectonics</a>
+        <a href="#sec-04">04 Planets</a>
+        <a href="#sec-05">05 Conclusion</a>
+        <a href="#references">Sources</a>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </header>
+
+  <main>
+    <!-- HERO (#000000) -->
+    <div class="band">
+      <section id="hero" class="hero section">
+        <div class="hero-content reveal">
+          <h1>EARTH UNLOCKED:<br /><span class="gradient-text">What Makes Our Planet Unique?</span></h1>
+          <p class="hero-sub">
+            Earth sits at 1.00 AU from the Sun and has a radius of about 6,371 km. For this project, I looked at how
+            our planet's distance from the Sun, its inner layers, and its moving plates work together, and how Earth
+            compares to Mercury, Venus, and Mars.
+          </p>
+          <div class="hero-actions">
+            <a href="#sec-01" class="btn btn-primary">Explore the Data</a>
+            <a href="#sec-03" class="btn btn-ghost">Tectonic Simulator</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-val">1.00 AU</span>
+              <span class="metric-label">Orbital Distance</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">1,361 W/m²</span>
+              <span class="metric-label">Solar Irradiance</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">~6,371 km</span>
+              <span class="metric-label">Mean Radius</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">71%</span>
+              <span class="metric-label">Liquid Water</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" id="hero3d" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <!-- 01: EARTH'S PLACE IN THE SOLAR SYSTEM (#0A0812) -->
+    <div class="band alt">
+      <section id="sec-01" class="section">
+        <div class="section-header reveal">
+          <span class="sec-num">01.</span>
+          <div>
+            <h2>Earth’s Place in the Solar System</h2>
+            <p class="sec-lead">Being the third planet from the Sun keeps surface temperatures mild enough for liquid water.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="prose-block reveal">
+            <h3>Distance and Solar Energy</h3>
+            <p>
+              Being the 3rd planet from the sun at 1 AU puts Earth in the habitable zone. The solar radiation at that
+              distance provides just the right amount of thermal energy to prevent the planet from freezing over whilst
+              not boiling it to death.
+            </p>
+            <p>
+              In combination with the atmosphere and the greenhouse effect which traps a fairly modest amount of the heat,
+              the average surface temperatures end up being such that liquid water is very widespread and abundant rather
+              than all being locked up as ice or all being lost to the atmosphere as vapour.
+            </p>
+            <figure class="media-figure">
+              <img
+                src="earth-nasa.jpg"
+                alt="NASA photograph of Earth from space"
+                loading="lazy"
+              />
+              <figcaption>Earth from space ("The Blue Marble"). Source: NASA.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Interactive Orbital Widget -->
+          <div class="card diagram-card reveal">
+            <div class="diagram-header">
+              <h3>Inner Solar System &amp; Habitable Zone</h3>
+              <button class="mini-btn" id="toggleOrbitBtn">Pause</button>
+            </div>
+            <canvas id="orbitCanvas" width="460" height="270" aria-label="Animated inner solar system orbits"></canvas>
+            <div class="planet-pills" id="solarPills">
+              <button class="pill" data-planet="mercury">Mercury</button>
+              <button class="pill" data-planet="venus">Venus</button>
+              <button class="pill active" data-planet="earth">Earth (1 AU)</button>
+              <button class="pill" data-planet="mars">Mars</button>
+            </div>
+            <div class="planet-readout" id="solarReadout">
+              <strong>Earth (1.00 AU):</strong> Gets about 1,361 W/m² of sunlight. Combined with our atmosphere,
+              average surface temperature stays near 15°C, which lets liquid water cover 71% of the surface.
+            </div>
+            <div class="slider-box">
+              <label for="auSlider"><strong>Test Orbital Distance:</strong> <span id="auValue">1.00 AU</span></label>
+              <input type="range" id="auSlider" min="0.39" max="1.52" step="0.01" value="1.00" />
+              <div class="slider-stats" id="sliderStats">
+                <span>Solar Energy: <strong>1,361 W/m²</strong></span>
+                <span>Est. Temp: <strong>15°C</strong></span>
+                <span class="water-badge liquid">Liquid Water</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 02: WHAT'S INSIDE EARTH? (#000000) -->
+    <div class="band">
+      <section id="sec-02" class="section">
+        <div class="section-header reveal">
+          <span class="sec-num">02.</span>
+          <div>
+            <h2>What’s Inside Earth?</h2>
+            <p class="sec-lead">Click any layer in the cross-section to see what it is made of and what it does.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <!-- Interactive Labeled Cross-Section Widget -->
+          <div class="card diagram-card reveal">
+            <h3>Earth’s Internal Structure</h3>
+            <div class="layers-diagram">
+              <svg viewBox="0 0 360 390" class="earth-layers-svg" role="img" aria-label="Interactive cross-section of Earth's four layers">
+                <text x="180" y="20" text-anchor="middle" fill="#C4B5FD" font-size="12" font-weight="600">Crust (5–70 km)</text>
+                <line x1="180" y1="26" x2="180" y2="56" stroke="#C4B5FD" stroke-width="1.2" />
+                <circle cx="180" cy="56" r="2.5" fill="#C4B5FD" />
+
+                <circle cx="180" cy="212" r="160" fill="none" stroke="rgba(196,181,253,0.28)" stroke-width="1.5" stroke-dasharray="5 5" class="mag-ring" />
+                <circle cx="180" cy="212" r="148" fill="#334155" stroke="#94a3b8" stroke-width="3" class="layer-ring active" data-layer="crust" />
+                <circle cx="180" cy="212" r="135" fill="url(#mantleGrad)" class="layer-ring" data-layer="mantle" />
+                <circle cx="180" cy="212" r="78" fill="url(#outerCoreGrad)" class="layer-ring" data-layer="outer-core" />
+                <circle cx="180" cy="212" r="35" fill="#fef08a" class="layer-ring" data-layer="inner-core" />
+
+                <text x="180" y="106" text-anchor="middle" fill="#ffedd5" font-size="12" font-weight="600">Mantle (~2,900 km)</text>
+                <text x="180" y="156" text-anchor="middle" fill="#451a03" font-size="11" font-weight="700">Outer Core (Liquid)</text>
+                <text x="180" y="216" text-anchor="middle" fill="#78350f" font-size="11" font-weight="700">Inner Core</text>
+
+                <defs>
+                  <radialGradient id="mantleGrad">
+                    <stop offset="40%" stop-color="#ea580c" />
+                    <stop offset="100%" stop-color="#9a3412" />
+                  </radialGradient>
+                  <radialGradient id="outerCoreGrad">
+                    <stop offset="0%" stop-color="#fbbf24" />
+                    <stop offset="100%" stop-color="#d97706" />
+                  </radialGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="layer-buttons" role="tablist" aria-label="Earth layers">
+              <button class="layer-btn active" data-layer="crust">Crust</button>
+              <button class="layer-btn" data-layer="mantle">Mantle</button>
+              <button class="layer-btn" data-layer="outer-core">Outer Core</button>
+              <button class="layer-btn" data-layer="inner-core">Inner Core</button>
+            </div>
+          </div>
+
+          <!-- Open Prose Block -->
+          <div class="prose-block reveal">
+            <div id="layerInfo">
+              <h3 id="layerTitle">Crust: Earth's Outer Shell</h3>
+              <p id="layerDesc">
+                The crust is the thin, brittle rock layer on the outside of Earth. It is made of lighter silicate rocks
+                and is thicker under continents (30–70 km) than under ocean basins (5–10 km).
+              </p>
+              <ul class="spec-list" id="layerSpecs">
+                <li><strong>Major Elements:</strong> Oxygen (46.6%), Silicon (27.7%), Aluminum (8.1%), Iron (5.0%)</li>
+                <li><strong>Physical State:</strong> Solid rigid rock</li>
+                <li><strong>Function:</strong> Forms continents and ocean floors, broken into moving tectonic plates</li>
+              </ul>
+            </div>
+
+            <div class="elements-bar">
+              <h4>Whole-Earth Composition (By Mass)</h4>
+              <div class="bar-track" aria-label="Major elements in Earth">
+                <div class="bar-seg" style="width: 32%; background: #f59e0b;">Fe 32%</div>
+                <div class="bar-seg" style="width: 30%; background: #C4B5FD;">O 30%</div>
+                <div class="bar-seg" style="width: 15%; background: #818cf8;">Si 15%</div>
+                <div class="bar-seg" style="width: 14%; background: #34d399;">Mg 14%</div>
+                <div class="bar-seg" style="width: 9%; background: #9CA3AF;">9%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 03: EARTH'S TECTONIC PROCESSES (#0A0812) -->
+    <div class="band alt">
+      <section id="sec-03" class="section">
+        <div class="section-header reveal">
+          <span class="sec-num">03.</span>
+          <div>
+            <h2>Earth’s Tectonic Processes</h2>
+            <p class="sec-lead">Heat from deep inside Earth drives mantle convection and moves the plates above.</p>
+          </div>
+        </div>
+
+        <div class="two-col-tight reveal">
+          <div class="prose-block">
+            <h3>How Plate Tectonics Works</h3>
+            <p>
+              Heat from radioactive decay and the residual heat from planetary formation rises through the mantle via
+              convection currents (the hot, less dense material rises and the cold, dense material sinks). This convection
+              drags along the base of the rigid lithosphere and that's what causes the tectonic plates to move, leading to
+              divergence, convergence and lateral sliding.
+            </p>
+            <p>
+              Mountains are the most obvious manifestation of this as continental collision takes the very slow plate
+              motion and turns it into permanent vertical relief. It's the force of the plates pushing the crust upwards
+              over millions of years that builds up the mountain ranges and high altitude forms such as the Himalayas. Of
+              course weathering and erosion are constantly wearing the mountains down so it's a cycle that ensures
+              nothing ever gets too high.
+            </p>
+          </div>
+
+          <!-- Interactive Plate Boundary Simulator Widget -->
+          <div class="card sim-box">
+            <div class="sim-controls" role="tablist" aria-label="Plate boundary types">
+              <button class="sim-btn active" data-mode="divergent">Divergent</button>
+              <button class="sim-btn" data-mode="convergent">Convergent</button>
+              <button class="sim-btn" data-mode="subduction">Subduction</button>
+              <button class="sim-btn" data-mode="transform">Transform</button>
+            </div>
+            <canvas id="tectonicCanvas" width="420" height="200" aria-label="Interactive tectonic boundary animation"></canvas>
+            <p class="sim-caption" id="tectonicCaption">
+              <strong>Seafloor Spreading (Divergent):</strong> Plates pull apart at mid-ocean ridges like the
+              Mid-Atlantic Ridge. Magma rises into the gap and cools into new ocean crust.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-grid reveal">
+          <div class="process-card">
+            <span class="process-tag">Divergent</span>
+            <h4>Seafloor Spreading</h4>
+            <p>Plates pull apart underwater. Magma rises to fill the gap and builds new ocean floor.</p>
+          </div>
+          <div class="process-card">
+            <span class="process-tag">Convergent</span>
+            <h4>Mountain Building</h4>
+            <p>When two continental plates push together, the rock folds upward into ranges like the Himalayas.</p>
+          </div>
+          <div class="process-card">
+            <span class="process-tag">Subduction</span>
+            <h4>Volcanic Arcs</h4>
+            <p>A denser ocean plate sinks under another plate. Water from the slab helps melt rock and feed volcanoes.</p>
+          </div>
+          <div class="process-card">
+            <span class="process-tag">Transform</span>
+            <h4>Earthquakes</h4>
+            <p>Plates grind sideways along faults like the San Andreas. Built-up stress snaps and shakes the ground.</p>
+          </div>
+        </div>
+
+        <div class="multimedia-row reveal">
+          <figure class="media-figure" style="margin-top: 0;">
+            <img
+              src="tectonic-map.png"
+              alt="Global map of Earth's tectonic plate boundaries"
+              loading="lazy"
+            />
+            <figcaption>Earth's major tectonic plates and boundary zones. Source: USGS.</figcaption>
+          </figure>
+          <div>
+            <video autoplay controls loop muted playsinline src="tectonics-video.mp4" style="width:100%; border-radius:8px; border:1px solid #26203B;"></video>
+            <p style="font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem;">
+              Rotating globe showing Earth's major tectonic plate boundaries. Source: NASA Scientific Visualization Studio (SVS #1288).
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 04: EARTH VS. OTHER PLANETS (#000000) -->
+    <div class="band">
+      <section id="sec-04" class="section">
+        <div class="section-header reveal">
+          <span class="sec-num">04.</span>
+          <div>
+            <h2>Earth vs. Other Planets</h2>
+            <p class="sec-lead">Comparing Earth with Mercury, Venus, and Mars.</p>
+          </div>
+        </div>
+
+        <div class="planet-cards reveal">
+          <div class="p-card">
+            <div class="p-globe-3d" data-planet="mercury"></div>
+            <h4>Mercury</h4>
+            <span class="p-dist">0.39 AU • 1st Planet</span>
+            <p>Airless and covered in craters. It has a huge iron core and swings from -180°C to 430°C.</p>
+          </div>
+          <div class="p-card">
+            <div class="p-globe-3d" data-planet="venus"></div>
+            <h4>Venus</h4>
+            <span class="p-dist">0.72 AU • 2nd Planet</span>
+            <p>About the same size as Earth, but thick CO₂ traps heat at 465°C and it has no plate tectonics.</p>
+          </div>
+          <div class="p-card p-card-earth">
+            <div class="p-globe-3d" data-planet="earth"></div>
+            <h4>Earth</h4>
+            <span class="p-dist">1.00 AU • 3rd Planet</span>
+            <p>Oceans cover 71% of the surface. Active plates move over the mantle and a liquid core makes a magnetic field.</p>
+          </div>
+          <div class="p-card">
+            <div class="p-globe-3d" data-planet="mars"></div>
+            <h4>Mars</h4>
+            <span class="p-dist">1.52 AU • 4th Planet</span>
+            <p>A cold desert at -65°C on average. It has giant old volcanoes like Olympus Mons, but its plates are inactive.</p>
+          </div>
+        </div>
+
+        <div class="card table-card reveal">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Planet</th>
+                  <th>Position &amp; Distance</th>
+                  <th>Composition &amp; Structure</th>
+                  <th>Tectonic Activity</th>
+                  <th>Surface &amp; Geological Features</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mercury</strong></td>
+                  <td>1st planet • 0.39 AU</td>
+                  <td>Rocky; huge iron core (~85% of radius), thin silicate mantle</td>
+                  <td>Inactive (single rigid plate)</td>
+                  <td>Heavily cratered, airless, -180°C to 430°C</td>
+                </tr>
+                <tr>
+                  <td><strong>Venus</strong></td>
+                  <td>2nd planet • 0.72 AU</td>
+                  <td>Rocky; iron core, silicate mantle &amp; crust</td>
+                  <td>No Earth-like plate tectonics; volcanic resurfacing</td>
+                  <td>Thick CO₂ atmosphere, ~465°C, vast lava plains</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>Earth</strong></td>
+                  <td>3rd planet • 1.00 AU</td>
+                  <td>Solid inner core, liquid outer core, convecting mantle, crust</td>
+                  <td><strong>Active plate tectonics</strong></td>
+                  <td>Liquid water oceans (71%), mountain chains, active volcanoes</td>
+                </tr>
+                <tr>
+                  <td><strong>Mars</strong></td>
+                  <td>4th planet • 1.52 AU</td>
+                  <td>Rocky; smaller iron-rich core, thick rigid lithosphere</td>
+                  <td>Inactive today (ancient volcanism only)</td>
+                  <td>Cold desert (-65°C avg), Olympus Mons, Valles Marineris</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 05: WHAT MAKES EARTH DIFFERENT? (#0A0812) -->
+    <div class="band alt">
+      <section id="sec-05" class="section">
+        <div class="section-header reveal">
+          <span class="sec-num">05.</span>
+          <div>
+            <h2>What Makes Earth Different?</h2>
+            <p class="sec-lead">Putting together what the research shows about Earth and its neighbors.</p>
+          </div>
+        </div>
+
+        <div class="summary-grid reveal">
+          <div class="prose-block">
+            <h3>Earth vs. Venus</h3>
+            <p>
+              Venus's distance away from the sun does not tick off the habitable zone qualities. The constant immense
+              crushing pressure paired with the harsh clouds which is 93 times Earth's sea-level pressure and the clouds
+              are made up of sulfuric acid, so it's obvious why it's bad for living conditions. It also spins the
+              opposite direction and it's slow in rotating, for one day to pass it takes 243 Earth days and to orbit
+              the sun which is a year, it takes 225 Earth days, so just one day takes more than a year.
+            </p>
+          </div>
+          <div class="prose-block">
+            <h3>Conclusion</h3>
+            <p>
+              Definitely the distance from the sun because it makes it possible for Earth to have stable temperatures
+              to start a functional biosphere and evolution for millions of years. If it had extreme temperatures from
+              the start or crazy fast changes, nothing would adapt, and the temperature also makes it possible for
+              Earth to have liquid water and stay liquid water on most areas of Earth. Liquid core, magnetic fields, and
+              tectonic plates are important but they only protect the liveable conditions that our distance from the
+              Sun creates in the first place.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Quick Check -->
+        <div class="card quiz-card reveal" style="margin-top: 2rem;">
+          <h3>Test Your Understanding</h3>
+          <div class="quiz-grid" id="quizGrid">
+            <div class="quiz-q" data-answer="b">
+              <p><strong>1. Which layer generates Earth’s magnetic field?</strong></p>
+              <button class="q-opt" data-opt="a">Crust</button>
+              <button class="q-opt" data-opt="b">Liquid Outer Core</button>
+              <button class="q-opt" data-opt="c">Solid Inner Core</button>
+            </div>
+            <div class="quiz-q" data-answer="a">
+              <p><strong>2. What drives tectonic plate movement?</strong></p>
+              <button class="q-opt" data-opt="a">Mantle convection &amp; gravity</button>
+              <button class="q-opt" data-opt="b">Ocean tides</button>
+              <button class="q-opt" data-opt="c">Solar wind</button>
+            </div>
+            <div class="quiz-q" data-answer="c">
+              <p><strong>3. Why is Venus hotter than Mercury despite being farther from the Sun?</strong></p>
+              <button class="q-opt" data-opt="a">It has more volcanoes</button>
+              <button class="q-opt" data-opt="b">It spins faster</button>
+              <button class="q-opt" data-opt="c">Runaway CO₂ greenhouse effect</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- REFERENCES (#000000) -->
+    <div class="band">
+      <section id="references" class="section">
+        <div class="prose-block reveal">
+          <h2>References &amp; Scientific Sources</h2>
+          <ul class="ref-list">
+            <li>
+              NASA Science. (2024). <em>Earth: Facts &amp; Solar System Exploration</em>.
+              <a href="https://science.nasa.gov/earth/" target="_blank" rel="noopener noreferrer">https://science.nasa.gov/earth/</a>
+            </li>
+            <li>
+              NASA Science. (2024). <em>Planets of the Solar System (Mercury, Venus, Mars)</em>.
+              <a href="https://science.nasa.gov/solar-system/planets/" target="_blank" rel="noopener noreferrer">https://science.nasa.gov/solar-system/planets/</a>
+            </li>
+            <li>
+              U.S. Geological Survey (USGS). (2023). <em>Inside the Earth &amp; Plate Tectonics</em>.
+              <a href="https://pubs.usgs.gov/gip/dynamic/" target="_blank" rel="noopener noreferrer">https://pubs.usgs.gov/gip/dynamic/</a>
+            </li>
+            <li>
+              National Oceanic and Atmospheric Administration (NOAA). (2024). <em>What is Plate Tectonics?</em>
+              <a href="https://oceanexplorer.noaa.gov/" target="_blank" rel="noopener noreferrer">https://oceanexplorer.noaa.gov/</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>EARTH UNLOCKED • Earth and Space Science Performance Task</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/hero3d.js"></script>
+  <script src="js/planets3d.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/orbits.js"></script>
+  <script src="js/tectonics.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
