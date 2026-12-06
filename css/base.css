@@ -130,18 +130,35 @@ footer {
   background: linear-gradient(90deg, var(--accent), var(--accent-soft));
 }
 
-/* Unified Transparent Section Bands */
+/* Unified Transparent Section Bands & Light-Purple Hazy Dividers */
 .band,
 .band.alt {
   width: 100%;
-  background: transparent;
+  background: transparent !important;
+}
+
+.band + .band::before {
+  content: "";
+  display: block;
+  width: min(92%, 1140px);
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(167, 139, 250, 0.35) 25%,
+    rgba(196, 181, 253, 0.6) 50%,
+    rgba(167, 139, 250, 0.35) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.35);
 }
 
 .section {
   max-width: 1140px;
   margin: 0 auto;
   padding: 4.25rem 1.5rem;
-  background: transparent;
+  background: transparent !important;
 }
 
 .section-header {

@@ -18,22 +18,20 @@
 
     sCtx.clearRect(0, 0, width, height);
 
-    const starCount = Math.min(220, Math.max(90, Math.floor((width * height) / 9500)));
-    const colors = [
-      "rgba(255, 255, 255, ",
-      "rgba(255, 255, 255, ",
-      "rgba(196, 181, 253, ",
-      "rgba(219, 234, 254, "
-    ];
+    const starCount = Math.min(290, Math.max(130, Math.floor((width * height) / 7000)));
 
     for (let i = 0; i < starCount; i++) {
       const x = Math.random() * width;
       const y = Math.random() * height;
-      const size = Math.random() < 0.78 ? 1 : 1.6;
-      const alpha = (Math.random() * 0.45 + 0.15).toFixed(2);
-      const colorBase = colors[i % colors.length];
+      const size = Math.random() < 0.8 ? 1 : 1.6;
 
-      sCtx.fillStyle = `${colorBase}${alpha})`;
+      if (i % 4 === 0) {
+        sCtx.fillStyle = "rgba(196, 181, 253, 0.65)";
+      } else {
+        const alpha = (0.45 + Math.random() * 0.4).toFixed(2);
+        sCtx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+      }
+
       sCtx.fillRect(x, y, size, size);
     }
   }
