@@ -16,7 +16,8 @@
     starCanvas.style.height = `${height}px`;
     sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    sCtx.clearRect(0, 0, width, height);
+    sCtx.fillStyle = "#000000";
+    sCtx.fillRect(0, 0, width, height);
 
     const starCount = Math.min(290, Math.max(130, Math.floor((width * height) / 7000)));
 
