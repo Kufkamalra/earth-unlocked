@@ -118,3 +118,4 @@ auSlider.addEventListener("input", () => {
     <span class="water-badge ${stateClass}">${stateText}</span>
   `;
 });
+

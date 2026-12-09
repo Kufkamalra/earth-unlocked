@@ -94,3 +94,4 @@ document.querySelectorAll(".quiz-q").forEach((q) => {
     });
   });
 });
+

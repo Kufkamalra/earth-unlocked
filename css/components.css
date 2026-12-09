@@ -446,3 +446,4 @@ th { color: var(--accent-soft); font-family: "Space Grotesk", sans-serif; font-w
   .hero { grid-template-columns: 1fr; }
   .hero-metrics { grid-template-columns: repeat(2, 1fr); }
 }
+

@@ -93,3 +93,4 @@ document.querySelectorAll(".sim-btn").forEach((btn) => {
     document.getElementById("tectonicCaption").innerHTML = tecCaptions[tecMode];
   });
 });
+
